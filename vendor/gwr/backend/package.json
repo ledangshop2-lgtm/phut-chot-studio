@@ -1,0 +1,10 @@
+{
+  "name": "gwr-gui-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@pilio/gemini-watermark-remover": "latest",
+    "sharp": "latest"
+  }
+}

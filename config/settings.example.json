@@ -1,0 +1,288 @@
+{
+  "gpm": {
+    "host": "127.0.0.1",
+    "port": 9495,
+    "api_version": "v1",
+    "timeout": 30.0,
+    "retries": 5,
+    "retry_backoff": 1.0,
+    "auto_sync_profiles": true,
+    "auto_close_after_done": true,
+    "tile_across_all_screens": true,
+    "hide_workflow_profiles": false
+  },
+  "native_chrome": {
+    "enabled": true,
+    "user_data_dir": "",
+    "executable": ""
+  },
+  "urls": {
+    "gpt": "https://chatgpt.com/",
+    "gemini": "https://gemini.google.com/app",
+    "claude": "https://claude.ai/new",
+    "flow": "https://labs.google/fx/vi/tools/flow"
+  },
+  "folders": {
+    "base": "<PROJECT_ROOT>\\output",
+    "gpt": "gpt",
+    "gemini": "gemini",
+    "claude": "claude",
+    "flow": "flow",
+    "temp": "temp",
+    "logs": "logs",
+    "error_shots": "errors",
+    "workflows": "workflows",
+    "output_root": "E:/YOUTUBE/THANG 9/7"
+  },
+  "execution": {
+    "concurrent_profiles": 5,
+    "inter_prompt_delay": 1.0,
+    "result_timeout": 900.0,
+    "continue_on_task_failure": true,
+    "resume_unfinished": true
+  },
+  "concurrency": {
+    "max_items": 3,
+    "node_limits": {}
+  },
+  "flow": {
+    "model": "Veo 3.1 - Lite",
+    "concurrency": 5,
+    "page_delay_seconds": 2.0,
+    "random_step_delay_min_seconds": 4.0,
+    "random_step_delay_max_seconds": 2.0,
+    "check_interval_seconds": 5.0,
+    "download_grace_seconds": 15.0,
+    "navigation_timeout_seconds": 60.0,
+    "window_scale": 1.0,
+    "window_size": "1280,720",
+    "skip_proxy_check": true,
+    "create_new_project": true,
+    "reuse_tool_id": true,
+    "require_all_outputs": true,
+    "close_profile_after_done": true,
+    "prompt_mode": "lines",
+    "profile_start_stagger_seconds": 5.0,
+    "cdp_recycle_failures": 6,
+    "profile_reopen_delay_seconds": 2.0,
+    "setup_timeout_seconds": 300.0,
+    "max_profile_restarts": 5,
+    "redistribute_missing": true,
+    "max_handoff_rounds": 7,
+    "api_tail_retry_once": true,
+    "max_recovery_rounds": 0,
+    "persistent_recovery": true,
+    "recovery_close_wait_seconds": 20.0,
+    "recovery_ip_rotations": 2,
+    "handoff_stall_seconds": 900.0,
+    "chunk_prompts": 0,
+    "keep_tool_warm": true,
+    "idle_close_grace_seconds": 45.0,
+    "stall_busy_multiplier": 3.0,
+    "stall_rotate_before_reload": true,
+    "fail_streak_rotate": 7,
+    "stall_reload_page": false,
+    "stall_requeue_in_place": true,
+    "stall_vpn_timeout_seconds": 180.0,
+    "max_stall_recoveries": 2,
+    "min_media_kb": 100,
+    "min_image_kb": 10,
+    "remove_watermark": true,
+    "media_sweep_seconds": 30.0,
+    "tool_ids": {
+      "d7283e92-24cb-4dc3-ae73-ae571dfadb58": "bf785206-867e-4dc8-b7d7-8bde8f6d449c",
+      "9c289c72-3158-4a96-ab3d-43577d6d7c46": "12d565f0-5822-40da-bcbe-a1532ecc8b4d",
+      "e5875f96-4e25-485b-a924-0c3680f70515": "6698945c-213a-40c3-bfe9-0e74eed7e90c",
+      "c6a502d2-3e7e-4698-99f3-97c196f0db3f": "11be40fd-5ded-4e0a-ab0a-6f3aafb29724",
+      "13201bd9-b071-47e4-86a8-093220adb07a": "f75780d7-11a6-413f-b1a4-e09f3e6243cc",
+      "28d0ab1f-7313-498c-a08e-b04d5f31c275": "f75780d7-11a6-413f-b1a4-e09f3e6243cc"
+    },
+    "aspect_ratio": "16:9",
+    "api_concurrency": 30,
+    "api_max_attempts": 2,
+    "api_download_attempts": 5,
+    "api_job_timeout_seconds": 900.0,
+    "model_keys": {
+      "Veo 3.1 - Lite": "veo_3_1_t2v_lite_low_priority",
+      "Veo 3.1 - Fast": "veo_3_1_t2v_fast_ultra",
+      "Veo 3.1 - Quality": "veo_3_1_t2v",
+      "Omni Flash": "abra_t2v_8s"
+    },
+    "image_model_keys": {
+      "Nano Banana 2": "NARWHAL",
+      "Nano Banana Pro": "GEM_PIX_2"
+    }
+  },
+  "urban_vpn_rotation": {
+    "enabled": true,
+    "stall_timeout_seconds": 300,
+    "mode": "sequential",
+    "verify_ip": true,
+    "max_retries": 3,
+    "failure_behavior": "continue_flow",
+    "countries": [
+      "Colombia",
+      "Argentina",
+      "Ecuador",
+      "Peru",
+      "Chile",
+      "Mexico",
+      "Brazil",
+      "Romania",
+      "Poland",
+      "Portugal",
+      "Greece",
+      "Hungary",
+      "South Africa",
+      "Ireland",
+      "Austria",
+      "Belgium",
+      "Denmark",
+      "Finland",
+      "Norway",
+      "New Zealand",
+      "Korea",
+      "Spain",
+      "Italy",
+      "Netherlands",
+      "France",
+      "Canada",
+      "Australia",
+      "Japan",
+      "Germany",
+      "United Kingdom (UK)",
+      "United States (USA)"
+    ],
+    "off_after_item": true
+  },
+  "voice": {
+    "project_dir": "<PROJECT_ROOT>\\external\\voice",
+    "python": "",
+    "script": "voice_cli.py",
+    "model": "k2-fsa/OmniVoice",
+    "device": "cuda:0",
+    "dtype": "float16",
+    "dry_run": false,
+    "srt_enabled": true,
+    "srt_model": "whisper-large-v3-turbo",
+    "words_per_cue": 1,
+    "srt_workers": 4
+  },
+  "edit": {
+    "project_dir": "<PROJECT_ROOT>\\external\\edit",
+    "python": "",
+    "script": "edit_cli.py",
+    "dry_run": false,
+    "zoom_percent": 106.0,
+    "transition_enabled": true,
+    "fade_seconds": 0.5,
+    "encoder_mode": "auto",
+    "quality": 20,
+    "audio_mode": "auto",
+    "music_library": "<PROJECT_ROOT>\\assets\\audio\\NHAC_NEN_EDITOR",
+    "sfx_library": "<PROJECT_ROOT>\\assets\\audio\\SFX_CC0_EDITOR_2026-08-10\\SFX_CC0",
+    "music_volume": 1.0,
+    "sfx_volume": 1.0,
+    "image_motion": true,
+    "image_motion_amount": 0.12,
+    "keep_render_base": true
+  },
+  "groq": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "use_voice_keys": true,
+    "voice_settings_path": "",
+    "api_keys": [],
+    "models": [
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
+      "qwen/qwen3.6-27b",
+      "llama-3.3-70b-versatile",
+      "llama-3.1-8b-instant"
+    ],
+    "temperature": 0.9,
+    "max_tokens": 512,
+    "timeout": 60.0,
+    "retries": 3
+  },
+  "nurture": {
+    "enabled": false,
+    "poll_seconds": 60.0,
+    "max_parallel_channels": 5,
+    "session_minutes": [
+      20.0,
+      30.0
+    ],
+    "videos_per_session": [
+      2,
+      5
+    ],
+    "rest_minutes": [
+      45.0,
+      180.0
+    ],
+    "open_retries": 5,
+    "watch_percent": [
+      0.5,
+      0.7
+    ],
+    "watch_seconds": [
+      0.0,
+      0.0
+    ],
+    "watch_seconds_cap": [
+      45.0,
+      900.0
+    ],
+    "step_delay": [
+      0.7,
+      2.6
+    ],
+    "scroll_rounds": [
+      2,
+      7
+    ],
+    "idle_scroll_chance": 0.35,
+    "comment_chance": 0.15,
+    "like_chance": 0.12,
+    "subscribe_chance": 0.03,
+    "keywords_per_batch": 12,
+    "piggyback_when_busy": true,
+    "headful_debug": false,
+    "vpn_off": true,
+    "require_login": true,
+    "disable_when_signed_out": true
+  },
+  "youtube": {
+    "max_long_per_day": 1,
+    "max_short_per_day": 1,
+    "max_spread_days": 365
+  },
+  "git": {
+    "remote_url": "https://github.com/ledangshop2-lgtm/phut-chot-studio.git",
+    "branch": "main",
+    "user_name": "ledangshop2-lgtm",
+    "user_email": "ledangshop2@gmail.com",
+    "token": "",
+    "commit_template": "PHÚT CHÓT · sao lưu {ngay} {gio} — {so_file} file",
+    "status_seconds": 20.0
+  },
+  "ui": {
+    "theme": "dark",
+    "accent": "#3b82f6",
+    "background": "",
+    "foreground": "",
+    "font_size": 13
+  },
+  "roles": {
+    "by_group": {},
+    "by_profile": {
+      "native_chrome:Profile%203": "unclassified",
+      "28d0ab1f-7313-498c-a08e-b04d5f31c275": "gpt, claude, flow",
+      "c6a502d2-3e7e-4698-99f3-97c196f0db3f": "flow",
+      "e5875f96-4e25-485b-a924-0c3680f70515": "flow",
+      "9c289c72-3158-4a96-ab3d-43577d6d7c46": "flow",
+      "d7283e92-24cb-4dc3-ae73-ae571dfadb58": "flow"
+    },
+    "default_role": "unclassified"
+  }
+}

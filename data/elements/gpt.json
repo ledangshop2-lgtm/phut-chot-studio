@@ -1,0 +1,269 @@
+{
+  "platform": "gpt",
+  "entry_url": "https://chatgpt.com/",
+  "ui_version": "chatgpt-web-2026-08",
+  "tested_at": "2026-08-05",
+  "elements": {
+    "prompt_input": {
+      "name": "prompt_input",
+      "description": "Prompt editor (ProseMirror). Click then type via keyboard.",
+      "selectors": [
+        {
+          "strategy": "id",
+          "value": "prompt-textarea",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div#prompt-textarea",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div.ProseMirror[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[contenteditable=\"true\"][role=\"textbox\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[contenteditable=\"true\"][data-virtualkeyboard=\"true\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "textbox",
+      "label": "Trò chuyện với ChatGPT",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Target the rich ProseMirror contenteditable div; exclude hidden fallback textarea (wcDTda_fallbackTextarea)."
+    },
+    "send_button": {
+      "name": "send_button",
+      "description": "Send prompt. Appears only when composer has text.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "send-button",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "#composer-submit-button[data-testid=\"send-button\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Gửi lời nhắc\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Send prompt\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Send\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Gửi\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "#composer-submit-button",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": "Gửi lời nhắc",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Submit slot #composer-submit-button morphs by state."
+    },
+    "stop_button": {
+      "name": "stop_button",
+      "description": "Stop generating. PRESENT iff a response is streaming.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "stop-button",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Dừng trả lời\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": "Dừng trả lời",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Presence == generating; absence after presence == done (§16)."
+    },
+    "attach_button": {
+      "name": "attach_button",
+      "description": "Open attach menu (files/photos).",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "composer-plus-btn",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "id",
+          "value": "composer-plus-btn",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Attach\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Đính kèm\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Thêm tệp\" i]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": "Thêm tệp và nhiều nội dung khác",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": ""
+    },
+    "file_input": {
+      "name": "file_input",
+      "description": "Hidden file input; use set_input_files for uploads.",
+      "selectors": [
+        {
+          "strategy": "id",
+          "value": "upload-files",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "input#upload-files[type=\"file\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "input[type=\"file\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "input[type=\"file\"][multiple]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": false,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": ""
+    },
+    "assistant_message": {
+      "name": "assistant_message",
+      "description": "Assistant turn(s). Use .last; innerText is the reply.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "[data-message-author-role=\"assistant\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Also carries data-message-id."
+    },
+    "response_complete_marker": {
+      "name": "response_complete_marker",
+      "description": "Copy button on a finished turn; corroborates completion.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "copy-turn-action-button",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "chatgpt-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": ""
+    }
+  }
+}

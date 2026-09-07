@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11130f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PHÚT CHÓT">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="stylesheet" href="/styles.css?v=20260905polish">
+  <!-- Theme "Ảo ma": chỉ ăn khi html[data-theme="spectral"]. Gỡ dòng này
+       ra là ba theme cũ vẫn nguyên vẹn. -->
+  <link rel="stylesheet" href="/spectral.css?v=20260905polish">
+  <title>PHÚT CHÓT</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><img src="/icon.png" alt=""><div><strong>PHÚT CHÓT</strong><span id="connection">Đang kết nối…</span></div></div>
+      <div class="top-actions">
+        <button class="icon-button" id="command-open" aria-label="Tìm lệnh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg></button>
+        <button class="icon-button notify-button" id="notify-toggle" aria-label="Bật thông báo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+        <button class="icon-button" id="refresh" aria-label="Làm mới"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg></button>
+      </div>
+    </header>
+
+    <main id="content" aria-live="polite">
+      <section class="loading"><div class="spinner"></div><p>Đang nói chuyện với máy…</p></section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Điều hướng">
+      <button class="nav-item active" data-view="home"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4Z"/></svg></span>Tổng quan</button>
+      <button class="nav-item" data-view="items"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span>Luồng</button>
+      <button class="nav-item" data-view="profiles"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.25"/><path d="M5.5 20c.45-4 2.6-6 6.5-6s6.05 2 6.5 6"/></svg></span>Profile</button>
+      <button class="nav-item" data-view="queue"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18V5m0 0L7.5 9.5M12 5l4.5 4.5M5 19h14"/></svg></span>Đăng</button>
+      <button class="nav-item" data-view="more"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></span>Thêm</button>
+    </nav>
+  </div>
+
+  <dialog id="item-dialog" class="sheet">
+    <form method="dialog" class="sheet-head"><div><span class="eyebrow">CHI TIẾT MỤC</span><h2 id="detail-title">Mục</h2></div><button class="icon-button">×</button></form>
+    <div id="detail-body" class="sheet-body"></div>
+  </dialog>
+
+  <dialog id="graph-dialog" class="graph-dialog">
+    <header class="graph-top">
+      <button class="icon-button" id="graph-close" aria-label="Đóng sơ đồ">‹</button>
+      <div class="graph-title"><strong id="graph-name">Sơ đồ</strong><span id="graph-save">Đã lưu</span></div>
+      <button class="icon-button" id="graph-run" aria-label="Chạy mục">▶</button>
+      <button class="icon-button" id="graph-add" aria-label="Thêm node">＋</button>
+    </header>
+    <button class="graph-progress" id="graph-progress" type="button" aria-label="Thu gọn tiến độ"></button>
+    <div class="graph-stage" id="graph-stage">
+      <svg id="graph-svg" xmlns="http://www.w3.org/2000/svg"><g id="graph-root"></g></svg>
+      <div class="graph-hint" id="graph-hint" hidden></div>
+    </div>
+    <footer class="graph-bar">
+      <button class="button small ghost" data-graph-tool="fit">Vừa màn hình</button>
+      <button class="button small ghost" data-graph-tool="layout">Tự sắp xếp</button>
+      <button class="button small ghost" data-graph-tool="zoom-out">−</button>
+      <span id="graph-zoom">100%</span>
+      <button class="button small ghost" data-graph-tool="zoom-in">＋</button>
+    </footer>
+    <div class="graph-select" id="graph-select" hidden></div>
+  </dialog>
+
+  <dialog id="node-dialog" class="sheet node-sheet">
+    <form method="dialog" class="sheet-head"><div><span class="eyebrow">NODE</span><h2 id="node-title">Node</h2></div><button class="icon-button">×</button></form>
+    <div id="node-body" class="sheet-body"></div>
+  </dialog>
+
+  <dialog id="picker-dialog" class="sheet">
+    <form method="dialog" class="sheet-head"><div><span class="eyebrow">THÊM NODE</span><h2>Chọn loại node</h2></div><button class="icon-button">×</button></form>
+    <div class="sheet-body"><input id="picker-search" class="picker-search" placeholder="Tìm loại node…" autocomplete="off"><div id="picker-body"></div></div>
+  </dialog>
+
+  <dialog id="browse-dialog" class="sheet">
+    <form method="dialog" class="sheet-head"><div><span class="eyebrow">CHỌN ĐƯỜNG DẪN</span><h2 id="browse-title">Máy tính</h2></div><button class="icon-button" value="cancel">×</button></form>
+    <div class="sheet-body"><div id="browse-path" class="browse-path"></div><div id="browse-body"></div></div>
+    <div class="browse-actions"><button class="button ghost" id="browse-cancel">Hủy</button><button class="button primary" id="browse-pick">Chọn thư mục này</button></div>
+  </dialog>
+
+  <dialog id="create-dialog" class="mini-dialog">
+    <form id="create-form">
+      <span class="eyebrow">MỤC MỚI</span><h2>Tạo workflow</h2>
+      <label>Tên mục<input id="create-name" value="Mục mới" required maxlength="120"></label>
+      <label>Mẫu<select id="create-template"><option value="">Prompt → GPT mặc định</option></select></label>
+      <div class="dialog-actions"><button type="button" class="button ghost" data-close-create>Hủy</button><button class="button primary" type="submit">Tạo mục</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="rename-dialog" class="sheet">
+    <form method="dialog" class="sheet-head"><div><span class="eyebrow">ĐỔI TÊN HÀNG LOẠT</span><h2>Tên theo kênh đăng</h2></div><button class="icon-button">×</button></form>
+    <div class="sheet-body" id="rename-body"></div>
+    <div class="browse-actions"><span id="rename-count" class="muted"></span><button class="button primary" id="rename-apply">Đổi tên</button></div>
+  </dialog>
+
+  <!-- Màn hình máy + điều khiển chuột/bàn phím. Nằm NGOÀI #content vì
+       app.js dựng lại #content mỗi ba giây, mà luồng MJPEG thì không chịu
+       nổi việc thẻ <img> bị dựng lại theo nhịp đó. Xem screen.js. -->
+  <dialog id="screen-dialog" class="screen-dialog">
+    <header class="screen-top">
+      <button class="icon-button" id="screen-close" aria-label="Đóng màn hình">‹</button>
+      <div class="screen-title"><strong>Điều khiển máy</strong><span id="screen-meta">đang nối…</span></div>
+      <button class="icon-button" id="screen-lock" aria-label="Mở khoá điều khiển">🔒</button>
+      <button class="icon-button" id="screen-keyboard" aria-label="Bàn phím">⌨</button>
+    </header>
+    <div class="screen-stage" id="screen-stage">
+      <div class="screen-canvas" id="screen-canvas">
+        <img id="screen-live" alt="Màn hình máy tính">
+        <i class="screen-cursor" id="screen-cursor"></i>
+      </div>
+      <div class="screen-locked" id="screen-locked">
+        <b>Đang khoá</b>
+        <span>Bấm 🔒 ở góc trên để cho phép chuột và bàn phím. Tự khoá lại sau 5 phút im lặng.</span>
+      </div>
+      <div class="screen-hint" id="screen-hint" hidden></div>
+    </div>
+    <div class="screen-keys">
+      <button data-mod="ctrl">Ctrl</button>
+      <button data-mod="shift">Shift</button>
+      <button data-mod="alt">Alt</button>
+      <button data-key="Meta">Win</button>
+      <button data-key="Escape">Esc</button>
+      <button data-key="Tab">Tab</button>
+      <button data-key="Enter">↵</button>
+      <button data-key="Backspace">⌫</button>
+      <button data-key="ArrowLeft">←</button>
+      <button data-key="ArrowDown">↓</button>
+      <button data-key="ArrowUp">↑</button>
+      <button data-key="ArrowRight">→</button>
+      <button data-combo="ctrl+c">Copy</button>
+      <button data-combo="ctrl+v">Paste</button>
+      <button data-combo="alt+Tab">Alt+Tab</button>
+    </div>
+    <footer class="screen-bar" id="screen-bar"></footer>
+    <input id="screen-input" class="screen-input" autocomplete="off" autocapitalize="off"
+           autocorrect="off" spellcheck="false" aria-label="Gõ phím vào máy tính">
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="toast"></div>
+  <!-- anime.js v4.5.0 (MIT) tự chứa: CSP chỉ cho script cùng gốc, mà máy
+       xem trang này qua LAN thường không có internet để gọi CDN. -->
+  <script src="/vendor/anime.umd.min.js?v=4.5.0" defer></script>
+  <script src="/app.js?v=20260903full" defer></script>
+  <script src="/graph.js?v=20260903full" defer></script>
+  <script src="/more.js?v=20260903full" defer></script>
+  <script src="/control.js?v=20260905polish" defer></script>
+  <script src="/screen.js?v=20260905polish" defer></script>
+  <!-- Lớp chuyển động bọc ngoài ba tệp trên; gỡ dòng này là app trở lại bản tĩnh. -->
+  <script src="/motion.js?v=20260903full" defer></script>
+  <!-- Tầng ngoài cùng: cực quang, bụi hồn, đốm trôi dọc dây nối. Ngủ
+       hoàn toàn khi theme không phải "Ảo ma". -->
+  <script src="/spectral.js?v=20260905polish" defer></script>
+</body>
+</html>

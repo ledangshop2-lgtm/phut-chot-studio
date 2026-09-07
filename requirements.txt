@@ -1,0 +1,19 @@
+# PHUT CHOT — phần lõi (cửa sổ chính + engine + tự động hoá trình duyệt).
+# Cài bằng CHÍNH python mà run.bat gọi:
+#     python -m pip install -r requirements.txt
+#     python -m playwright install chromium
+#
+# Hai dự án con trong external/ có phụ thuộc riêng, KHÔNG nằm ở đây:
+#   external/voice/requirements.txt  — torch/CUDA, cài vào external/voice/.venv
+#   external/edit/                   — chỉ cần PyQt6 + ffmpeg trên PATH
+PySide6>=6.11
+pydantic>=2.13
+httpx>=0.28
+playwright>=1.58
+numpy>=2.4
+scipy>=1.17
+pillow>=11.3
+psutil>=5.9
+
+# Cố ý KHÔNG có openpyxl/pandas: .xlsx được đọc/ghi bằng zipfile + ElementTree
+# của thư viện chuẩn (app/core/template_excel.py).

@@ -1,0 +1,503 @@
+{
+  "platform": "gemini",
+  "entry_url": "https://gemini.google.com/app",
+  "ui_version": "gemini-web-2026-08",
+  "tested_at": "2026-08-24",
+  "elements": {
+    "prompt_input": {
+      "name": "prompt_input",
+      "description": "Quill prompt editor. Click then type via keyboard.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": ".ql-editor[contenteditable=\"true\"][role=\"textbox\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "rich-textarea .ql-editor",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[aria-label=\"Nhập câu lệnh cho Gemini\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[aria-label=\"Enter a prompt here\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[aria-label*=\"Gemini\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "rich-textarea div[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": ".ql-editor[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "textbox",
+      "label": "Nhập câu lệnh cho Gemini",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Avoid .ql-clipboard (also contenteditable). role=textbox disambiguates."
+    },
+    "send_button": {
+      "name": "send_button",
+      "description": "Send. Appears/enables only when composer has text.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Gửi tin nhắn\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Send message\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Send\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Gửi\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button.send-button",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[data-testid=\"send-button\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": ".send-button-container button",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": "Gửi tin nhắn",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": ""
+    },
+    "stop_button": {
+      "name": "stop_button",
+      "description": "Stop generating (unconfirmed; short gens skipped it).",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Dừng\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Stop\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": false,
+      "notes": "Confirm on a long generation; not the primary done signal."
+    },
+    "response_container": {
+      "name": "response_container",
+      "description": "Model response(s). Use .last; innerText is the reply.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "model-response",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": ".model-response-text",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": ".markdown",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-05",
+      "verified": true,
+      "notes": "Strip leading screen-reader prefix 'Gemini đã nói\\n\\n'."
+    },
+    "response_complete_marker": {
+      "name": "response_complete_marker",
+      "description": "Footer on the newest model-response after rendering is complete.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "model-response .response-footer.complete",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "model-response button[aria-label=\"Sao chép\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "The old thumbs/share labels disappeared in the live 2026-08-23 UI. Scope this marker to the newest model-response."
+    },
+    "attach_tools_button": {
+      "name": "attach_tools_button",
+      "description": "Open upload/tools menu (files, tools).",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "button[aria-label=\"Nội dung tải lên và công cụ\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Nội dung tải lên\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"tải lên\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Upload\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Attach\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[data-test-id*=\"upload\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[data-test-id*=\"attach\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button.attach-button",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": "Nội dung tải lên và công cụ",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": ""
+    },
+    "local_file_upload": {
+      "name": "local_file_upload",
+      "description": "Open Gemini's dynamic multi-file chooser.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "button[data-test-id=\"local-images-files-uploader-button\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "[role=\"menuitem\"]:has-text(\"Tải tệp lên\")",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "[role=\"menuitem\"]:has-text(\"Upload files\")",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "[role=\"menuitem\"]:has-text(\"Upload\")",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "role",
+          "value": "menuitem",
+          "name": "Tải tệp lên",
+          "exact": true
+        },
+        {
+          "strategy": "role",
+          "value": "menuitem",
+          "name": "Upload files",
+          "exact": true
+        }
+      ],
+      "role": "menuitem",
+      "label": "Tải tệp lên",
+      "require_visible": true,
+      "require_enabled": true,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "Click creates input[type=file][name=Filedata][multiple] and emits a Playwright file chooser."
+    },
+    "image_tool_toggle": {
+      "name": "image_tool_toggle",
+      "description": "Enable the Create image tool for the next prompt.",
+      "selectors": [
+        {
+          "strategy": "role",
+          "value": "menuitemcheckbox",
+          "name": "Tạo hình ảnh",
+          "exact": false
+        },
+        {
+          "strategy": "role",
+          "value": "menuitemcheckbox",
+          "name": "Create image",
+          "exact": false
+        }
+      ],
+      "role": "menuitemcheckbox",
+      "label": "Tạo hình ảnh",
+      "require_visible": true,
+      "require_enabled": true,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "aria-checked=false before selection; click once to enable."
+    },
+    "generated_file": {
+      "name": "generated_file",
+      "description": "One Gemini-generated artifact chip, in output order.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "model-response generated-file",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "Filename is [data-test-id=file-name][title]; open with button[data-test-id=open-button] and read the viewer dialog."
+    },
+    "generated_image": {
+      "name": "generated_image",
+      "description": "Decoded Gemini-generated image in the newest response.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "model-response generated-image single-image img.image",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "Live src is blob:https://gemini.google.com/...; read bytes inside the page before closing it."
+    },
+    "image_loading_overlay": {
+      "name": "image_loading_overlay",
+      "description": "Image generation overlay; class done-generating means settled.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "model-response [data-test-id=\"image-loading-overlay\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "Wait until every overlay has class done-generating and every img has naturalWidth > 0."
+    },
+    "image_download_button": {
+      "name": "image_download_button",
+      "description": "Fallback full-size generated-image download control.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "download-generated-image-button button",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "button",
+      "label": "Tải hình ảnh có kích thước đầy đủ xuống",
+      "require_visible": true,
+      "require_enabled": true,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-23",
+      "verified": true,
+      "notes": "Primary path reads the blob URL directly; this is only a fallback."
+    },
+    "plaintext_code_output": {
+      "name": "plaintext_code_output",
+      "description": "One TXT output rendered as a Plaintext code block in the newest Gemini response.",
+      "selectors": [
+        {
+          "strategy": "xpath",
+          "value": "(//model-response)[last()]//code-block[.//*[contains(concat(' ', normalize-space(@class), ' '), ' code-block-decoration ')]/span[1][normalize-space(.)='Plaintext']]//*[@data-test-id='code-content']",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "text",
+      "label": "Plaintext",
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-24",
+      "verified": true,
+      "notes": "Verified live in Chrome against a Gemini response containing 12 hidden Python blocks followed by 3 visible Plaintext outputs; XPath matched exactly the 3 output contents in DOM order."
+    },
+    "extended_thinking_toggle": {
+      "name": "extended_thinking_toggle",
+      "description": "The Tư duy mở rộng menu item inside Gemini's mode picker.",
+      "selectors": [
+        {
+          "strategy": "role",
+          "value": "menuitem",
+          "name": "Tư duy mở rộng Giải quyết vấn đề phức tạp",
+          "exact": true
+        },
+        {
+          "strategy": "xpath",
+          "value": "//gem-menu[@data-test-id='gem-mode-menu']//gem-menu-item[.//span[contains(concat(' ', normalize-space(@class), ' '), ' label ') and normalize-space(.)='Tư duy mở rộng']]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "menuitem",
+      "label": "Tư duy mở rộng",
+      "require_visible": true,
+      "require_enabled": true,
+      "state_dependent": true,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-24",
+      "verified": true,
+      "notes": "Live GPM DOM: selected state is class=selected and contains gem-icon[aria-label='Đã chọn']; aria-checked is absent."
+    },
+    "model_picker": {
+      "name": "model_picker",
+      "description": "Model selector; aria-label states the current model.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "button[aria-label^=\"Mở công cụ chọn chế độ\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "gemini-web-2026-08",
+      "tested_at": "2026-08-24",
+      "verified": true,
+      "notes": ""
+    }
+  }
+}

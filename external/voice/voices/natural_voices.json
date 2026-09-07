@@ -1,0 +1,72 @@
+[
+  {
+    "id": "viet_tn_nu_bac_ngoc",
+    "name": "Tự nhiên – Nữ miền Bắc 1",
+    "desc": "mẫu tham chiếu tự nhiên · dịu · Ngọc · CC BY-NC 4.0",
+    "lang": "vi",
+    "wav": "viet_tn_nu_bac_ngoc.wav",
+    "pt": "viet_tn_nu_bac_ngoc.pt",
+    "text": "Trong phòng rất tù mù, nên có thể dễ dàng che dấu nó.",
+    "seconds": 3.64,
+    "source": "VieNeu-TTS preset voice Ngọc",
+    "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": false
+  },
+  {
+    "id": "viet_tn_nu_bac_ly",
+    "name": "Tự nhiên – Nữ miền Bắc 2",
+    "desc": "mẫu tham chiếu tự nhiên · ấm · Ly · CC BY-NC 4.0",
+    "lang": "vi",
+    "wav": "viet_tn_nu_bac_ly.wav",
+    "pt": "viet_tn_nu_bac_ly.pt",
+    "text": "Chúng ta có thể áp dụng logic tương tự với người khác.",
+    "seconds": 3.07,
+    "source": "VieNeu-TTS preset voice Ly",
+    "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": false
+  },
+  {
+    "id": "viet_tn_nu_nam_doan",
+    "name": "Tự nhiên – Nữ miền Nam",
+    "desc": "mẫu tham chiếu tự nhiên · truyền cảm · Đoan · CC BY-NC 4.0",
+    "lang": "vi",
+    "wav": "viet_tn_nu_nam_doan.wav",
+    "pt": "viet_tn_nu_nam_doan.pt",
+    "text": "Nuôi con theo phong cách Do Thái, không chỉ tốt cho đứa trẻ, mà còn tốt cho cả các bậc cha mẹ.",
+    "seconds": 6.14,
+    "source": "VieNeu-TTS preset voice Đoan",
+    "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": false
+  },
+  {
+    "id": "viet_tn_nam_bac_tuyen",
+    "name": "Tự nhiên – Nam miền Bắc",
+    "desc": "mẫu tham chiếu tự nhiên · ấm · Tuyên · CC BY-NC 4.0",
+    "lang": "vi",
+    "wav": "viet_tn_nam_bac_tuyen.wav",
+    "pt": "viet_tn_nam_bac_tuyen.pt",
+    "text": "Bạn cầm khúc cây, và ném vào bãi cỏ xanh tươi rậm rạp ở đằng xa.",
+    "seconds": 4.52,
+    "source": "VieNeu-TTS preset voice Tuyên",
+    "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": false
+  },
+  {
+    "id": "viet_tn_nam_nam_vinh",
+    "name": "Tự nhiên – Nam miền Nam",
+    "desc": "mẫu tham chiếu tự nhiên · trầm vừa · Vĩnh · CC BY-NC 4.0",
+    "lang": "vi",
+    "wav": "viet_tn_nam_nam_vinh.wav",
+    "pt": "viet_tn_nam_nam_vinh.pt",
+    "text": "Đến cuối thế kỷ 19, ngành đánh bắt cá được thương mại hóa.",
+    "seconds": 3.43,
+    "source": "VieNeu-TTS preset voice Vĩnh",
+    "source_url": "https://github.com/pnnbao97/VieNeu-TTS",
+    "license": "CC BY-NC 4.0",
+    "commercial_use": false
+  }
+]

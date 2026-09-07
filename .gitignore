@@ -1,0 +1,47 @@
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# ---------------------------------------------------------------------------
+# Bí mật + cấu hình riêng của từng máy
+#
+# settings.json giữ đường dẫn tuyệt đối của máy này VÀ ô "Khoá Groq" nhập tay.
+# Đẩy nó lên git là sớm muộn cũng đẩy nhầm một khoá. Bản đã lọc khoá nằm ở
+# config/settings.example.json — nút "Đẩy lên Git" tự ghi lại mỗi lần đẩy, nên
+# mọi thông số đã tinh chỉnh vẫn được sao lưu.
+# ---------------------------------------------------------------------------
+config/settings.json
+external/voice/settings.ini
+*.pem
+
+# ---------------------------------------------------------------------------
+# Bản sao lưu tự tạo trước mỗi lần dọn
+# ---------------------------------------------------------------------------
+*.bak
+*.bak-*
+*.bak_*
+
+# ---------------------------------------------------------------------------
+# Kết quả chạy — dựng lại được, không phải mã nguồn
+# ---------------------------------------------------------------------------
+/output/
+external/voice/outputs/
+external/voice/backups/
+external/voice/.standard_voice_build/
+
+# SQLite ghi kèm hai file tạm; bản .db chính CÓ theo git (1 MB, là toàn bộ mục
+# + mẫu workflow + hàng đợi đăng — thứ mất đi là mất thật).
+data/*.db-wal
+data/*.db-shm
+data/*.db-journal
+
+# ---------------------------------------------------------------------------
+# Nặng và gắn chặt với từng máy — nằm trong thư mục này cho gọn, nhưng không
+# lên git. Cách dựng lại: xem README.md mục "Dựng lại sau khi clone".
+# ---------------------------------------------------------------------------
+external/voice/.venv/
+assets/audio/

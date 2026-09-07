@@ -1,0 +1,296 @@
+{
+  "platform": "claude",
+  "entry_url": "https://claude.ai/new",
+  "ui_version": "claude-web-2026-08",
+  "tested_at": "2026-08-15",
+  "elements": {
+    "prompt_input": {
+      "name": "prompt_input",
+      "description": "Composer (tiptap/ProseMirror contenteditable). Paste text, do not type per key.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "chat-input",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[data-testid=\"chat-input\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div.ProseMirror[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div.ProseMirror[contenteditable=\"true\"][role=\"textbox\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div.tiptap.ProseMirror",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset div[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[contenteditable=\"true\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": "textbox",
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "Verified live on a GPM profile: div[data-testid=chat-input].tiptap.ProseMirror. The aria-label is localised, so it is never used as a selector."
+    },
+    "send_button": {
+      "name": "send_button",
+      "description": "Send the message. Only rendered once the composer holds text; carries NO data-testid.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label=\"Send message\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label=\"Envoyer le message\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label=\"Gửi tin nhắn\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label*=\"Send\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label*=\"Envoyer\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button[aria-label*=\"Gửi\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Send\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[aria-label*=\"Gửi\" i]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "fieldset button:not([disabled])",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "button[data-testid=\"send-button\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "Only the fr-FR label was seen live (this account renders Claude in French); en/vi spellings are listed as best-effort. The driver never depends on it — Enter sends the message and is the verified path."
+    },
+    "file_input": {
+      "name": "file_input",
+      "description": "Hidden multi-file input; use set_input_files for uploads.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "file-upload",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "id",
+          "value": "chat-input-file-upload-onpage",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "input[type=\"file\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "input[type=\"file\"][multiple]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": false,
+      "require_enabled": false,
+      "state_dependent": false,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "input[type=file][multiple], hidden with opacity-0/-z-10."
+    },
+    "file_thumbnail": {
+      "name": "file_thumbnail",
+      "description": "One card per attached file; appearing == that upload finished.",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "file-thumbnail",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "The send button is NOT disabled during an upload, so the thumbnail count is the readiness signal."
+    },
+    "transcript_row": {
+      "name": "transcript_row",
+      "description": "One conversation turn. The last one carries data-last-message=\"true\".",
+      "selectors": [
+        {
+          "strategy": "testid",
+          "value": "transcript-row",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "A user turn also holds [data-testid=user-message]; an assistant turn holds [data-is-streaming]."
+    },
+    "assistant_message": {
+      "name": "assistant_message",
+      "description": "Assistant answer body. Use .last; innerText is the reply.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "[data-testid=\"transcript-list\"] .font-claude-response",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": ".font-claude-response",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "Scoped to the transcript on purpose: the artifact side panel renders a second .font-claude-response holding only that one file's text."
+    },
+    "streaming_marker": {
+      "name": "streaming_marker",
+      "description": "data-is-streaming on the assistant turn: 'true' while generating, 'false' when done.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "[data-is-streaming]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": false,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "Replaces GPT's stop-button signal: Claude keeps the element and flips the attribute (§16)."
+    },
+    "artifact_block": {
+      "name": "artifact_block",
+      "description": "One card per generated file/artifact, in the order Claude created them.",
+      "selectors": [
+        {
+          "strategy": "css",
+          "value": "[data-testid=\"transcript-list\"] div[class*=\"group/artifact-block\"]",
+          "name": null,
+          "exact": false
+        },
+        {
+          "strategy": "css",
+          "value": "div[class*=\"group/artifact-block\"]",
+          "name": null,
+          "exact": false
+        }
+      ],
+      "role": null,
+      "label": null,
+      "require_visible": true,
+      "require_enabled": false,
+      "state_dependent": true,
+      "ui_version": "claude-web-2026-08",
+      "tested_at": "2026-08-15",
+      "verified": true,
+      "notes": "Each card holds two buttons: an overlay 'view' button (class has inset-0) and the download button. The download button's aria-label is localised, so the driver picks the last non-overlay button instead."
+    }
+  }
+}
