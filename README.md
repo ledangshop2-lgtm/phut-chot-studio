@@ -1,4 +1,4 @@
-# PHÚT CHÓT
+# workflow sản xuất video
 
 Chạy workflow YouTube trên nhiều profile GPM cùng lúc: viết kịch bản (GPT /
 Gemini / Claude) → dựng video (Google Flow) → đọc giọng (OmniVoice) → dựng
