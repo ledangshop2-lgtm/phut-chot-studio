@@ -283,8 +283,6 @@ người ta tắt hẳn tính năng.
 
 > Kho này chứa `data/phutchot.db` (tên mục, tiêu đề video, hàng đợi đăng) và
 > `config/settings.example.json`. Không có khoá API nào, nhưng vẫn nên để kho ở
-> chế độ **private**.
-
 ---
 
 ## Kiểm thử
